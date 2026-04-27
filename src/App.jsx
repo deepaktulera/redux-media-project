@@ -12,7 +12,6 @@ const App = () => {
         <Route path='/' element={<Home />} />
         <Route path='/collection' element={<Collection />} />
       </Routes>
-
       <ToastContainer />
     </div>
   );

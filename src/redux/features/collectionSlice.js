@@ -37,7 +37,7 @@ const collectionSlice = createSlice({
             });
         },
         removeToast: () => {
-            toast.error('🦄 Wow so easy!', {
+            toast.error('🦄 Wow Removed!', {
                 position: "top-center",
                 autoClose: 2000,
                 hideProgressBar: false,

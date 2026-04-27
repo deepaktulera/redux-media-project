@@ -1,13 +1,13 @@
 import React, { useEffect } from 'react';
 import { fetchPhotos, fetchVideos } from '../api/mediaApi';
-import { setQuery, setLoading, setError, setResults } from '../redux/features/searchSlice';
+import { setQuery, setLoading, setError, setResults, nextPage } from '../redux/features/searchSlice';
 import { useDispatch, useSelector } from 'react-redux';
 import ResultCard from './ResultCard';
 
 const ResultGrid = () => {
 
     const dispach = useDispatch()
-    const { query, activeTab, results, loading, error } = useSelector((store) => store.search)
+    const { query, activeTab, results, loading, error , next } = useSelector((store) => store.search)
 
 
     useEffect(() => {
@@ -19,10 +19,10 @@ const ResultGrid = () => {
                 const searchQuery = query || "photo";
 
                 if (activeTab == 'photos') {
-                    data = await fetchPhotos(searchQuery)
+                    data = await fetchPhotos(searchQuery , next)
                 }
                 if (activeTab == 'videos') {
-                    data = await fetchVideos(searchQuery)
+                    data = await fetchVideos(searchQuery , next)
                 }
 
                 dispach(setResults(data));
@@ -32,7 +32,7 @@ const ResultGrid = () => {
             }
         }
         getData()
-    }, [query, activeTab])
+    }, [query, activeTab , next])
 
     if (error) {
         return <h1>Error</h1>

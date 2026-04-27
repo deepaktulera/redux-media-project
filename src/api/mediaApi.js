@@ -21,7 +21,7 @@ export async function fetchPhotos(query , page=1, per_page=12) {
 
 export async function fetchVideos(query , page=1, per_page=12) {
     const responce = await axios.get('https://api.pexels.com/v1/videos/search', {
-        params:{query,per_page},
+        params:{query,page,per_page},
         headers:{Authorization: PEXELS_KEY}
     })
     
@@ -31,7 +31,7 @@ export async function fetchVideos(query , page=1, per_page=12) {
         type:'videos',
         title:item.user.name,
         thumbnail:item.image,
-        src:item.video_files[2].link,
+        src:item.video_files[0]?.link,
         url:item.url
     }));
 }
